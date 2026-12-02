@@ -64,8 +64,14 @@ img {
 }
 
 /* ===== Raridades: a segunda classe muda a cor ===== */
+.comum { border-color: gray; }
+.comum .raridade { background-color: gray; }
+
 .rara { border-color: #4fa3ff; }
 .rara .raridade { background-color: #4fa3ff; }
+
+.epica { border-color: #b06bff; }
+.epica .raridade { background-color: #b06bff; }
 
 .lendaria { border-color: #ffd66b; }
 .lendaria .raridade { background-color: #ffd66b; }
@@ -73,6 +79,12 @@ img {
 /* ===== Animação: a carta brilha com o mouse ===== */
 .carta:hover {
     animation: brilhar 1s infinite;
+}
+
+@keyframes brilhar {
+    0%   { transform: scale(1) rotate(0deg); }
+    50%  { transform: scale(1.05) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); }
 }
 
 

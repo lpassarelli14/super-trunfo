@@ -6,12 +6,11 @@ from flask import Flask, redirect, render_template, request
  
 app = Flask(__name__)
 
-cartas = ["Cristiano Ronaldo", "Neymar", "Messi",]
-
 cartas = {
     "carta_1" : {
                     "nome" : "Cr7",
                     "img" : "cr7.png",
+                    "fonte" : "https://www.pngwing.com/pt/search?q=neymar",
                     "raridade" : "lendaria",
                     "velocidade" : 90,
                     "drible" : 90,
@@ -20,7 +19,8 @@ cartas = {
     "carta_2" : {
                        "nome" : "Neymar",
                        "img" : "ney.png",
-                       "raridade" : "raro",
+                       "fonte" : "https://www.pngwing.com/pt/search?q=neymar",
+                       "raridade" : "rara",
                        "velocidade" : 90,
                        "drible" : 95,
                        "chute" : 80
@@ -31,7 +31,9 @@ cartas = {
 
 @app.route("/")
 def index():
-    return render_template("index.html", cartas = cartas)
+    # Filtro da coleção: /?raridade=rara mostra só as raras
+    filtro = request.args.get("raridade", "todas")
+    return render_template("index.html", cartas=cartas, filtro=filtro)
 
 
 @app.route("/regras")
@@ -87,7 +89,7 @@ def resultado(carta, atributo):
 
 @app.route("/criar")
 def criar():
-    return render_template("criar.html")
+    return render_template("criar.html", cartas=cartas)
 
 @app.route("/carta_criada", methods = ["POST"])
 def carta_criada():
@@ -99,13 +101,13 @@ def carta_criada():
     chute = int(request.form["chute"])
     # A carta nova também entra no duelo (até o servidor reiniciar!)
     chave = nome.lower().replace(" ", "-")
-    cartas[chave] = {"nome": nome, "imagem": imagem, "raridade": raridade,
-                     "viralidade": viralidade, "zoeira": zoeira, "nostalgia": nostalgia}
+    cartas[chave] = {"nome": nome, "img": imagem, "raridade": raridade,
+                     "velocidade": velocidade, "drible": drible, "chute": chute}
 
-    poder_total = viralidade + zoeira + nostalgia
+    poder_total = velocidade + drible + chute
     return render_template("carta_criada.html",
                            chave=chave, nome=nome, imagem=imagem, raridade=raridade,
-                           viralidade=viralidade, zoeira=zoeira, nostalgia=nostalgia,
+                           velocidade=velocidade, drible=drible, chute=chute,
                            poder_total=poder_total)
 
 if __name__ == "__main__":

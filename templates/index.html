@@ -4,8 +4,9 @@
 
 <html>
     <head>
+        <meta charset="UTF-8">
 <title>Super Trunfo: Futebol</title>
-        <link rel="stylesheet" href="../static/css/style.css">
+        <link rel="stylesheet" href="/static/css/style.css">
 
     </head>
         
@@ -21,12 +22,25 @@
             Qual carta ganharia o duelo?
 
         </p>
+    <form class="filtro" action="/" method="get">
+        <label for="raridade">Mostrar:</label>
+        <select name="raridade" id="raridade">
+            <option value="todas">Todas</option>
+            <option value="comum">Comum</option>
+            <option value="rara">Rara</option>
+            <option value="epica">Épica</option>
+            <option value="lendaria">Lendária</option>
+        </select>
+        <button type="submit">Filtrar</button>
+    </form>
+
     <div class="colecao">
     {% for chave, carta in cartas.items() %}
+    {% if filtro == "todas" or carta['raridade'] == filtro %}
         <div class ="carta {{carta['raridade']}}">
             <h2>{{ carta['nome'] }}</h2>
             <img src="/static/images/{{ carta['img']}}"
-             alt="{{ carta['nome'] }}">
+             alt="{{ carta['nome'] }}{% if carta['fonte'] %} (imagem retirada de {{ carta['fonte'] }}){% endif %}">
 
               <p class="raridade">
                     {% if carta['raridade'] == "lendaria" %}
@@ -48,6 +62,7 @@
                     <a class="botao" href="/duelo/{{ chave }}">Duelar</a>
 
                 </div>
+    {% endif %}
     {% endfor %}
     </div>
 

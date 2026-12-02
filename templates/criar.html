@@ -1,19 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar carta - Trunfo de Futebol</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>Crie sua carta</h1>
+
 <form class="formulario" action="/carta_criada" method="post">
     <label for="nome">Nome da carta</label>
-    <input type="text" name="nome" id="nome" placeholder="Ex.: Gato Surpreso" required>
+    <input type="text" name="nome" id="nome" placeholder="Ex.: Messi" required>
 
     <label for="imagem">Imagem</label>
     <select name="imagem" id="imagem">
-        <option value="gato.png">Gato</option>
-        <option value="cachorro.png">Cachorro</option>
-        <option value="pato.png">Pato</option>
-        <option value="sapo.png">Sapo</option>
+        {% for carta in cartas.values()|unique(attribute='img') %}
+        <option value="{{ carta['img'] }}">{{ carta['nome'] }}</option>
+        {% endfor %}
     </select>
 
     <label for="raridade">Raridade</label>
     <select name="raridade" id="raridade">
         <option value="comum">Comum</option>
         <option value="rara">Rara</option>
+        <option value="epica">Épica</option>
         <option value="lendaria">Lendária</option>
     </select>
 
@@ -28,3 +38,7 @@
 
     <button type="submit">Criar carta</button>
 </form>
+
+    <a href="/">Voltar para a coleção</a>
+</body>
+</html>
